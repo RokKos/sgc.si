@@ -143,6 +143,7 @@ export const speakers: Speaker[] = [
     role: 'Game Engine & Simulation Developer',
     company: 'Guardiaris',
     slug: 'mark-loboda',
+    image: '/speakers/MarkLoboda.jpg',
     bioShort:
       'Game engine and simulation developer at Guardiaris, fascinated by physics, vehicle dynamics, and rendering natural phenomena like clouds.',
     bio:
@@ -153,10 +154,26 @@ export const speakers: Speaker[] = [
       'In this hands-on workshop, we’ll explore the art of raymarching and use it to render volumetric phenomena in real time. Working with a minimal rendering framework and a preconfigured GPU shader pipeline, we’ll implement raymarching techniques, experiment with volumetric rendering, and bring effects such as clouds to life. We’ll explore the underlying rendering algorithms and see how they can be used to create rich, visually compelling volumetric effects in real time.',
     location: 'Domžale, Slovenia',
   },
+  {
+    name: 'Vito Čuček',
+    role: 'Real-Time Graphics & Simulation Specialist',
+    company: 'Guardiaris',
+    slug: 'vito-cucek',
+    image: '/speakers/VitoCucek.jpg',
+    bioShort:
+      'Real-time graphics and simulation specialist at Guardiaris, focused on large-scale rendering, procedural terrain, and planet-scale virtual worlds.',
+    bio:
+      'Vito is a real-time graphics and simulation engine specialist at Guardiaris, with deep expertise in large-scale rendering systems, procedural terrain generation, and high-performance graphics programming. His work focuses on the complex engineering challenges of building planet-scale virtual environments, integrating real-world geospatial data with advanced rendering techniques. From terrain streaming and level-of-detail optimization to physically based atmospheric rendering and dynamic landscape generation, he specializes in developing scalable graphics solutions that push the boundaries of real-time simulation. His expertise bridges sophisticated rendering algorithms, software architecture, and technical innovation to transform complex geographic data into immersive, interactive worlds.',
+    sessionType: 'Talk',
+    talkTitle: 'Sandboxing the Earth',
+    talkDescription:
+      'We will explore the technology behind building a dynamic, planet-scale renderer that combines real-world geographic data with procedural generation. From streaming terrain datasets to rendering physically based atmosphere and dynamic landscapes, we will break down frame generation and dive into the engineering challenges, revealing the graphics programming behind turning Earth itself into a real-time sandbox.',
+    location: 'Ljubljana, Slovenia',
+  },
 ];
 
 /** Total number of speaker cards to show (confirmed speakers + "coming soon" placeholders). */
-export const totalSlots = 10;
+export const totalSlots = 11;
 
 /** How many empty placeholder cards to render so the grid always shows `totalSlots` cards. */
 export const placeholderCount = Math.max(0, totalSlots - speakers.length);
