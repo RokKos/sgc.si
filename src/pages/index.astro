@@ -7,6 +7,60 @@ import { speakers } from '../data/speakers';
 const arrowSvg = `<svg width="18" height="18" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle; margin-left: 0.4rem;"><path d="M5 12h14"></path><path d="M13 5l7 7-7 7"></path></svg>`;
 
 const carousel = Array.from({ length: 10 }, (_, i) => `/assets/sgc2019/carousel${i + 1}.jpg`);
+
+// Event Highlights — an expandable accordion. Talks and workshops are pulled
+// from the speakers data so counts and session lists stay in sync.
+const talkSessions = speakers.filter((s) => (s.sessionType ?? 'Talk') === 'Talk' && s.talkTitle);
+const workshopSessions = speakers.filter((s) => s.sessionType === 'Workshop' && s.talkTitle);
+
+interface Highlight {
+  title: string;
+  intro: string;
+  sessions?: typeof speakers;
+  link?: { label: string; href: string };
+  note?: string;
+}
+
+const highlights: Highlight[] = [
+  {
+    title: '10+ Expert Lectures',
+    intro: 'Split across two dedicated tracks—Technical and Art.',
+    sessions: talkSessions,
+  },
+  {
+    title: `${workshopSessions.length} Hands-On Workshop${workshopSessions.length === 1 ? '' : 's'}`,
+    intro: 'Deepen your skills with interactive game dev sessions.',
+    sessions: workshopSessions,
+  },
+  {
+    title: 'Featured Panel Discussion',
+    intro: 'A panel discussion featuring 3 industry experts.',
+  },
+  {
+    title: 'Indie Showcase',
+    intro: 'Dedicated space for independent developers to show off their games.',
+    link: { label: 'See the indie lineup', href: '/indies' },
+  },
+  {
+    title: 'Sponsor Expo',
+    intro: 'Explore booths and connect with event sponsors.',
+    link: { label: 'Meet our sponsors', href: '/sponsors' },
+  },
+  {
+    title: 'Portfolio & CV Reviews',
+    intro: 'Get direct feedback on your resume from hiring sponsors.',
+    link: { label: 'Meet our sponsors', href: '/sponsors' },
+  },
+  {
+    title: 'Evening Party',
+    intro: 'Network, unwind, and celebrate with fellow creators.',
+    note: 'More details to be announced.',
+  },
+];
+
+const highlightColumns = [highlights.slice(0, 4), highlights.slice(4)];
+
+const plusIconSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="highlight-icon"><path d="M12 4v16M4 12h16"></path></svg>`;
 ---
 
 <Layout title="Slovenia Games Conference 2027">
@@ -81,35 +135,41 @@ const carousel = Array.from({ length: 10 }, (_, i) => `/assets/sgc2019/carousel$
   </section>
 
   <!-- HIGHLIGHTS -->
-  <section class="highlights-section">
+  <section id="highlights" class="highlights-section">
     <div class="highlights-container content-container content-stack">
       <h2 class="section-heading">Event Highlights</h2>
-      <div class="highlights-grid">
-        <div class="highlight-column">
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
-            <div><div class="feature-title">10+ Expert Lectures</div><div class="feature-description">Split across two dedicated tracks—Technical and Art.</div></div>
+      <div class="highlights-accordion-grid">
+        {highlightColumns.map((column) => (
+          <div class="highlight-accordion-column">
+            {column.map((h) => (
+              <details class="highlight-item">
+                <summary class="highlight-summary">
+                  <Fragment set:html={plusIconSvg} />
+                  <span class="highlight-title">{h.title}</span>
+                </summary>
+                <div class="highlight-detail">
+                  <p class="highlight-intro">{h.intro}</p>
+                  {h.sessions && h.sessions.length > 0 && (
+                    <ul class="highlight-session-list">
+                      {h.sessions.map((s) => (
+                        <li>
+                          <a class="highlight-session-link" href={`/speakers#${s.slug}`}>
+                            <span class="highlight-session-title">{s.talkTitle}</span>
+                            <span class="highlight-session-name">{s.name} · {s.company}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {h.link && (
+                    <a class="text-link highlight-page-link" href={h.link.href}>{h.link.label}</a>
+                  )}
+                  {h.note && <p class="highlight-note">{h.note}</p>}
+                </div>
+              </details>
+            ))}
           </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
-            <div><div class="feature-title">2+ Hands-On Workshops</div><div class="feature-description">Deepen your skills with interactive game dev sessions.</div></div>
-          </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
-            <div><div class="feature-title">Featured Panel Discussion</div><div class="feature-description">A panel discussion featuring 3 industry game developers.</div></div>
-          </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
-            <div><div class="feature-title">Indie Showcase</div><div class="feature-description">Dedicated space for independent developers to show off their games.</div></div>
-          </div>
-        </div>
-        <div class="highlight-column">
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
-            <div><div class="feature-title">Sponsor Expo</div><div class="feature-description">Explore booths and connect with event sponsors.</div></div>
-          </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
-            <div><div class="feature-title">Portfolio &amp; CV Reviews</div><div class="feature-description">Get direct feedback on your resume from hiring sponsors.</div></div>
-          </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
-            <div><div class="feature-title">Evening Party</div><div class="feature-description">Network, unwind, and celebrate with fellow creators.</div></div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </section>
@@ -161,18 +221,18 @@ const carousel = Array.from({ length: 10 }, (_, i) => `/assets/sgc2019/carousel$
       <h2 class="section-heading">Tickets</h2>
       <div class="ticket-details">
         <div class="ticket-features">
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
+          <a class="feature-item ticket-feature-link" href="#highlights" aria-label="Full Access — see Event Highlights"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
             <div><div class="feature-title">Full Access</div><div class="ticket-feature-description">Entry to all Slovenia Games Conference 2027 talks, panels, and showcases.</div></div>
-          </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
+          </a>
+          <a class="feature-item ticket-feature-link" href="#highlights" aria-label="Catering — see Event Highlights"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
             <div><div class="feature-title">Catering</div><div class="ticket-feature-description">Complete lunch in the faculty cafeteria (meat and vegan options available).</div></div>
-          </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
+          </a>
+          <a class="feature-item ticket-feature-link" href="#highlights" aria-label="Coffee Break — see Event Highlights"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
             <div><div class="feature-title">Coffee Break</div><div class="ticket-feature-description">Fresh coffee or tea accompanied by a croissant.</div></div>
-          </div>
-          <div class="feature-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
+          </a>
+          <a class="feature-item ticket-feature-link" href="#highlights" aria-label="Afterparty — see Event Highlights"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="ticket-feature-icon"><path d="M12 4v16M4 12h16"></path></svg>
             <div><div class="feature-title">Afterparty</div><div class="ticket-feature-description">Full admission to the official evening networking party.</div></div>
-          </div>
+          </a>
         </div>
       </div>
       <div class="ticket-prices">

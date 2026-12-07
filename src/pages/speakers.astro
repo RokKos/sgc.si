@@ -6,6 +6,15 @@ import { speakers } from '../data/speakers';
 
 const toParagraphs = (text?: string) =>
   text ? text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) : [];
+
+// Group speakers by session type so talks and workshops are shown separately.
+const talkSpeakers = speakers.filter((s) => (s.sessionType ?? 'Talk') === 'Talk');
+const workshopSpeakers = speakers.filter((s) => s.sessionType === 'Workshop');
+
+const speakerGroups = [
+  { id: 'talks', label: 'Talks', items: talkSpeakers },
+  { id: 'workshops', label: 'Workshops', items: workshopSpeakers },
+].filter((g) => g.items.length > 0);
 ---
 
 <Layout title="Speakers – Slovenia Games Conference 2027" description="Meet the speakers joining us at Slovenia Games Conference 2027 – their experience, their work, and what they'll be talking about.">
@@ -23,38 +32,45 @@ const toParagraphs = (text?: string) =>
 
   <main>
     <section class="dark-section">
-      <div class="content-container speaker-profile-list">
-        {speakers.map((s) => (
-          <article class="speaker-profile" id={s.slug}>
-            <div class="speaker-photo-frame">
-              {s.image ? (
-                <img class="speaker-photo" src={s.image} alt={s.name} loading="lazy" />
-              ) : (
-                <div class="speaker-photo" role="img" aria-label={`Portrait placeholder for ${s.name}`}></div>
-              )}
-            </div>
-            <div class="card card-navy">
-              <div class="card-body">
-                <div>
-                  <h2 class="card-title venue-name">{s.name}</h2>
-                  <div class="speaker-role">{s.role}</div>
-                  <div class="card-label">{s.company}</div>
-                </div>
-                {toParagraphs(s.bio).map((p) => (
-                  <p class="card-text">{p}</p>
-                ))}
-                {s.talkTitle && (
-                  <div class="card-section">
-                    <div class="card-label">{s.sessionType ?? 'Talk'}</div>
-                    <h3 class="card-subtitle indie-item-title">{s.talkTitle}</h3>
-                    {toParagraphs(s.talkDescription).map((p) => (
-                      <p class="card-text">{p}</p>
-                    ))}
+      <div class="content-container content-stack speaker-groups">
+        {speakerGroups.map((group) => (
+          <div class="speaker-group" id={group.id}>
+            <h2 class="section-heading speaker-group-heading">{group.label}</h2>
+            <div class="speaker-profile-list">
+              {group.items.map((s) => (
+                <article class="speaker-profile" id={s.slug}>
+                  <div class="speaker-photo-frame">
+                    {s.image ? (
+                      <img class="speaker-photo" src={s.image} alt={s.name} loading="lazy" />
+                    ) : (
+                      <div class="speaker-photo" role="img" aria-label={`Portrait placeholder for ${s.name}`}></div>
+                    )}
                   </div>
-                )}
-              </div>
+                  <div class="card card-navy">
+                    <div class="card-body">
+                      <div>
+                        <h3 class="card-title venue-name">{s.name}</h3>
+                        <div class="speaker-role">{s.role}</div>
+                        <div class="card-label">{s.company}</div>
+                      </div>
+                      {toParagraphs(s.bio).map((p) => (
+                        <p class="card-text">{p}</p>
+                      ))}
+                      {s.talkTitle && (
+                        <div class="card-section">
+                          <div class="card-label">{s.sessionType ?? 'Talk'}</div>
+                          <h4 class="card-subtitle indie-item-title">{s.talkTitle}</h4>
+                          {toParagraphs(s.talkDescription).map((p) => (
+                            <p class="card-text">{p}</p>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-          </article>
+          </div>
         ))}
       </div>
     </section>
