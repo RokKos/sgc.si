@@ -751,6 +751,59 @@ details>summary:hover .faq-question {
   font-weight: 700;
 }
 
+.speaker-showcase-group {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.speaker-showcase-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  letter-spacing: -0.01em;
+}
+
+.speaker-card-upcoming {
+  cursor: default;
+}
+
+.speaker-card-upcoming:hover {
+  transform: none;
+}
+
+.speaker-card-upcoming:hover .speaker-photo {
+  filter: none;
+}
+
+
+.speaker-upcoming-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  background: transparent;
+  border: 2px dashed color-mix(in srgb, var(--secondary) 45%, transparent);
+  color: var(--secondary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.2;
+  opacity: 0.85;
+}
+
+.speaker-announcement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn.speaker-all-link {
+  --button-background: var(--secondary);
+}
+
 .speaker-announcement {
   display: flex;
   flex-wrap: wrap;

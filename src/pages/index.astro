@@ -61,6 +61,22 @@ const highlights: Highlight[] = [
 const highlightColumns = [highlights.slice(0, 4), highlights.slice(4)];
 
 const plusIconSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="square" aria-hidden="true" class="highlight-icon"><path d="M12 4v16M4 12h16"></path></svg>`;
+
+// Speakers showcase grid, grouped by session type (talks vs workshops).
+// `status` drives the trailing indicator: talks are still growing ("upcoming"),
+// the workshop lineup is final ("complete").
+const speakerShowcaseGroups = [
+  {
+    label: 'Talks',
+    items: speakers.filter((s) => (s.sessionType ?? 'Talk') === 'Talk'),
+    status: 'upcoming' as const,
+  },
+  {
+    label: 'Workshops',
+    items: speakers.filter((s) => s.sessionType === 'Workshop'),
+    status: 'complete' as const,
+  },
+].filter((g) => g.items.length > 0);
 ---
 
 <Layout title="Slovenia Games Conference 2027">
@@ -178,25 +194,37 @@ const plusIconSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"
   <section id="speakers" class="light-section">
     <div class="content-container content-stack">
       <h2 class="section-heading">Speakers</h2>
-      <div class="speakers-grid">
-        {speakers.map((s) => (
-          <a class="speaker-card" href={`/speakers#${s.slug}`}>
-            {s.image ? (
-              <img class="speaker-photo" src={s.image} alt={s.name} />
-            ) : (
-              <div class="speaker-photo" role="img" aria-label={`Portrait placeholder for ${s.name}`}></div>
+      {speakerShowcaseGroups.map((group) => (
+        <div class="speaker-showcase-group">
+          <h3 class="speaker-showcase-heading">{group.label}</h3>
+          <div class="speakers-grid">
+            {group.items.map((s) => (
+              <a class="speaker-card" href={`/speakers#${s.slug}`}>
+                {s.image ? (
+                  <img class="speaker-photo" src={s.image} alt={s.name} />
+                ) : (
+                  <div class="speaker-photo" role="img" aria-label={`Portrait placeholder for ${s.name}`}></div>
+                )}
+                <div>
+                  <div class="speaker-name">{s.name}</div>
+                  <div class="speaker-role">{s.company}</div>
+                </div>
+              </a>
+            ))}
+            {group.status === 'upcoming' && (
+              <div class="speaker-card speaker-card-upcoming" aria-hidden="true">
+                <div class="speaker-photo speaker-upcoming-tile"><span>More speakers<br />to be announced</span></div>
+              </div>
             )}
-            <div>
-              <div class="speaker-name">{s.name}</div>
-              <div class="speaker-role">{s.company}</div>
-            </div>
-          </a>
-        ))}
-        <a class="btn speaker-list-button" href="/speakers">All speakers</a>
-      </div>
+          </div>
+        </div>
+      ))}
       <div class="speaker-announcement">
-        <div class="announcement-text">More speakers to be announced.</div>
-        <a class="btn" href="#newsletter">Sign up for the newsletter</a>
+        <div class="announcement-text">See every speaker and what they’re presenting.</div>
+        <div class="speaker-announcement-actions">
+          <a class="btn speaker-all-link" href="/speakers">All speakers</a>
+          <a class="btn" href="#newsletter">Sign up for the newsletter</a>
+        </div>
       </div>
     </div>
   </section>
