@@ -47,7 +47,8 @@
   --content-width: 1248px;
   --page-gutter: 20px;
   --accent: #e13a34;
-  --success: #35c759;
+  /* Accent used for the Event Highlights "+" markers and their hovers. */
+  --success: #f97316;
   --secondary: #1a2439;
   --secondary-lighter: #202f4a;
   --light-bg: #d9dbe1;
@@ -515,6 +516,7 @@ details>summary:hover .faq-question {
   font-weight: 700;
   font-size: 26px;
   line-height: 1.2;
+  transition: color 180ms ease;
 }
 
 .feature-description {
@@ -573,6 +575,7 @@ details>summary:hover .faq-question {
   font-weight: 700;
   font-size: 26px;
   line-height: 1.2;
+  transition: color 180ms ease;
 }
 
 .highlight-summary:hover .highlight-title {
@@ -607,7 +610,7 @@ details>summary:hover .faq-question {
   border-top: 1px solid var(--secondary-lighter);
   color: inherit;
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 180ms ease;
 }
 
 .highlight-session-list > li:first-child .highlight-session-link {
@@ -619,6 +622,7 @@ details>summary:hover .faq-question {
   font-weight: 700;
   font-size: 17px;
   line-height: 1.25;
+  transition: color 180ms ease;
 }
 
 .highlight-session-link:hover .highlight-session-title {
@@ -919,7 +923,7 @@ details>summary:hover .faq-question {
   color: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: color 180ms ease;
 }
 
 .ticket-feature-link:hover .feature-title,
@@ -1317,6 +1321,12 @@ details>summary:hover .faq-question {
 
 .partner-logo-zagreb-games-week {
   height: 110px;
+}
+
+.partner-logo-fida {
+  height: 92px;
+  /* Source logo is black on transparent; flip it to white for the dark section. */
+  filter: brightness(0) invert(1);
 }
 
 /* ---------- Footer ---------- */
@@ -2258,6 +2268,10 @@ input:focus-visible {
 
   .partner-logo-zagreb-games-week {
     height: 80px;
+  }
+
+  .partner-logo-fida {
+    height: 66px;
   }
 
   .footer-grid {

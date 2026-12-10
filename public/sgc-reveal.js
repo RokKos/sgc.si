@@ -36,6 +36,7 @@
       '.page-hero-eyebrow', '.page-hero-title', '.page-hero-lead',
       '.photo-strip', '.section-heading', '.section-lead', '.media-stack',
       '.card', '.btn.speaker-list-button',
+      '.highlight-item', '.speaker-showcase-heading', '.speaker-group-heading',
       '.about-description', '.feature-item', '.speaker-card', '.speaker-announcement',
       '.venue-layout > *', '.tickets-layout > *', '.ticket-price-card',
       '.indie-grid > *', '.indie-actions', '.sponsor-tier', '.sponsor-contact',
