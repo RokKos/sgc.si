@@ -1329,6 +1329,12 @@ details>summary:hover .faq-question {
   filter: brightness(0) invert(1);
 }
 
+.partner-logo-jazbina {
+  height: 86px;
+  /* Flatten the white+black+yellow source to solid white for the dark row. */
+  filter: brightness(0) invert(1);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
