@@ -47,8 +47,6 @@
   --content-width: 1248px;
   --page-gutter: 20px;
   --accent: #e13a34;
-  /* Accent used for the Event Highlights "+" markers and their hovers. */
-  --success: #f97316;
   --secondary: #1a2439;
   --secondary-lighter: #202f4a;
   --light-bg: #d9dbe1;
@@ -579,7 +577,7 @@ details>summary:hover .faq-question {
 }
 
 .highlight-summary:hover .highlight-title {
-  color: var(--success);
+  color: var(--accent);
 }
 
 .highlight-detail {
@@ -626,7 +624,7 @@ details>summary:hover .faq-question {
 }
 
 .highlight-session-link:hover .highlight-session-title {
-  color: var(--success);
+  color: var(--accent);
 }
 
 .highlight-session-name {
@@ -928,7 +926,7 @@ details>summary:hover .faq-question {
 
 .ticket-feature-link:hover .feature-title,
 .ticket-feature-link:focus-visible .feature-title {
-  color: var(--success);
+  color: var(--accent);
 }
 
 .ticket-prices {
@@ -1324,15 +1322,14 @@ details>summary:hover .faq-question {
 }
 
 .partner-logo-fida {
-  height: 92px;
+  height: 78px;
   /* Source logo is black on transparent; flip it to white for the dark section. */
   filter: brightness(0) invert(1);
 }
 
 .partner-logo-jazbina {
-  height: 86px;
-  /* Flatten the white+black+yellow source to solid white for the dark row. */
-  filter: brightness(0) invert(1);
+  /* Official white logo — no recolor needed. */
+  height: 68px;
 }
 
 /* ---------- Footer ---------- */
@@ -2277,7 +2274,11 @@ input:focus-visible {
   }
 
   .partner-logo-fida {
-    height: 66px;
+    height: 50px;
+  }
+
+  .partner-logo-jazbina {
+    height: 46px;
   }
 
   .footer-grid {
