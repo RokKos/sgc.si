@@ -112,4 +112,24 @@ export const indies: Indie[] = [
     trailer: 'https://www.youtube.com/watch?v=l_loVtUBaV0',
     link: 'https://labelthis.studio/games/menace-shrimp/',
   },
+  {
+    game: 'The Dunkers',
+    studio: '5rusa',
+    country: 'Croatia',
+    logo: '/IndieLogos/the-dunkers.jpg',
+    description:
+      '2D handmade 1-on-1 basketball. Pure joy and fun for two players.',
+    trailer: 'https://www.youtube.com/watch?v=pWWVcAdcnQA',
+    link: 'https://store.steampowered.com/app/3486980/The_Dunkers/',
+  },
+  {
+    game: 'Yugopunk',
+    studio: 'Sunbox Games',
+    country: 'Slovenia',
+    logo: '/IndieLogos/yugopunk.webp',
+    description:
+      'Yugoslavia-themed, procedural open-world multiplayer survival.',
+    trailer: 'https://www.youtube.com/watch?v=YvIUJyqoHDY',
+    link: 'https://yugopunk.com/',
+  },
 ];
