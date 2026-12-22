@@ -2342,6 +2342,12 @@ input:focus-visible {
   opacity: 0.9;
 }
 
+.ticket-conduct {
+  margin: 20px 0 0;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
 /* ---------- Team ---------- */
 
 .team-section {
