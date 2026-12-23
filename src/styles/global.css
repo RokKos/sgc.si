@@ -1332,6 +1332,10 @@ details>summary:hover .faq-question {
   height: 68px;
 }
 
+.partner-logo-ogrodje {
+  height: 80px;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -2279,6 +2283,10 @@ input:focus-visible {
 
   .partner-logo-jazbina {
     height: 46px;
+  }
+
+  .partner-logo-ogrodje {
+    height: 58px;
   }
 
   .footer-grid {
