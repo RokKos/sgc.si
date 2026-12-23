@@ -15,12 +15,14 @@ export interface TeamMember {
 // To add a member: drop a square photo in public/TeamPhotos/ and add an entry
 // below. `bio` and `linkedin` are optional.
 //
-// TODO: replace the placeholders with the real organising team.
+// `role` is hidden on the page while it is empty.
 export const team: TeamMember[] = [
-  { name: 'Team Member', role: 'Conference Lead', photo: '/TeamPhotos/placeholder.svg' },
-  { name: 'Team Member', role: 'Programme', photo: '/TeamPhotos/placeholder.svg' },
-  { name: 'Team Member', role: 'Partnerships & Sponsors', photo: '/TeamPhotos/placeholder.svg' },
-  { name: 'Team Member', role: 'Marketing & Communications', photo: '/TeamPhotos/placeholder.svg' },
-  { name: 'Team Member', role: 'Logistics & Venue', photo: '/TeamPhotos/placeholder.svg' },
-  { name: 'Team Member', role: 'Volunteer Coordinator', photo: '/TeamPhotos/placeholder.svg' },
+  { name: 'Jan Hanzel', role: '', photo: '/TeamPhotos/jan-hanzel.jpg' },
+  { name: 'Rok Kos', role: '', photo: '/TeamPhotos/rok-kos.jpg' },
+  { name: 'Julija Kos', role: '', photo: '/TeamPhotos/julija-kos.jpg' },
+  { name: 'Ciril Bohak', role: '', photo: '/TeamPhotos/ciril-bohak.jpg' },
+  { name: 'Jan Gortnar', role: '', photo: '/TeamPhotos/jan-gortnar.jpg' },
+  { name: 'Sara Lukanc', role: '', photo: '/TeamPhotos/sara-lukanc.jpg' },
+  { name: 'Aljaž Šešo', role: '', photo: '/TeamPhotos/aljaz-seso.jpg' },
+  { name: 'Adrian Lorencic', role: '', photo: '/TeamPhotos/adrian-lorencic.jpg' },
 ];
