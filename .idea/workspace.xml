@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="3315101e-23ec-442d-a7ab-8d511b77a872" name="Changes" comment="Fix navigation header issues" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="3JSn8OEUbvILV19Gv0bBIKvE39J" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/adrian/Desktop/Programming/SGC/sgc.si/public/SponsorLogos&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/public/SponsorLogos" />
+      <recent name="$PROJECT_DIR$/public/speakers" />
+    </key>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3315101e-23ec-442d-a7ab-8d511b77a872" name="Changes" comment="" />
+      <created>1789663177037</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1789663177037</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Add logos to main site">
+      <option name="closed" value="true" />
+      <created>1789734875815</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1789734875815</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Fix jagged edge">
+      <option name="closed" value="true" />
+      <created>1789735125833</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1789735125833</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Fix carousel">
+      <option name="closed" value="true" />
+      <created>1789735850699</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1789735850699</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Fix gap">
+      <option name="closed" value="true" />
+      <created>1789736101695</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1789736101695</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Add t icket info">
+      <option name="closed" value="true" />
+      <created>1789745366931</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1789745366931</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Fix navigation header issues">
+      <option name="closed" value="true" />
+      <created>1789799536419</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1789799536419</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Add logos to main site" />
+    <MESSAGE value="Fix jagged edge" />
+    <MESSAGE value="Fix carousel" />
+    <MESSAGE value="Fix gap" />
+    <MESSAGE value="Add t icket info" />
+    <MESSAGE value="Fix navigation header issues" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix navigation header issues" />
+  </component>
+</project>

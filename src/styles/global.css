@@ -1336,6 +1336,10 @@ details>summary:hover .faq-question {
   height: 80px;
 }
 
+.partner-logo-gameskills {
+  height: 100px;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -2287,6 +2291,10 @@ input:focus-visible {
 
   .partner-logo-ogrodje {
     height: 58px;
+  }
+
+  .partner-logo-gameskills {
+    height: 72px;
   }
 
   .footer-grid {
